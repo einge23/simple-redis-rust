@@ -105,7 +105,8 @@ fn handle_client(mut stream: TcpStream, store: SharedStore) {
                     break;
                 }
                 Err(ParseError::Other(e)) => {
-                    eprintln!("parse error: {}", e);
+                    let error_msg = format!("-ERR {}\r\n", e);
+                    stream.write_all(error_msg.as_bytes()).unwrap();
                     consumed = buf.len();
                     break;
                 }
